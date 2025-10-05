@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8 Months of Love - A Digital Gift</title>
+    <meta name="description" content="A beautiful interactive 8-month anniversary digital gift with love letter, games, and memories">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Lock Screen -->
+    <div id="lockScreen" class="lock-screen">
+        <div class="lock-content">
+            <div class="heart-icon">💕</div>
+            <h1>8 Months of Love</h1>
+            <p>A special gift awaits...</p>
+            <div class="password-container">
+                <label for="passwordInput" class="sr-only">Enter the magic word to unlock the gift</label>
+                <input type="password" id="passwordInput" placeholder="Enter the magic word..." autocomplete="off" aria-label="Password input">
+                <button id="unlockBtn" aria-label="Unlock the gift">Unlock</button>
+            </div>
+            <div id="hint" class="hint hidden">Try the name that makes me smile.</div>
+        </div>
+        <div class="falling-hearts">
+            <div class="heart">💖</div>
+            <div class="heart">💕</div>
+            <div class="heart">💗</div>
+            <div class="heart">💝</div>
+            <div class="heart">💖</div>
+        </div>
+    </div>
+
+    <!-- Main Gift Content -->
+    <div id="mainContent" class="main-content hidden">
+        <!-- Audio Controls -->
+        <div class="audio-controls">
+            <button id="muteBtn" class="mute-btn" aria-label="Toggle audio on/off">🔊</button>
+        </div>
+
+        <!-- Love Letter Card -->
+        <div class="love-letter-container">
+            <!-- Falling decorative images around the letter -->
+            <div id="fallingImages" class="falling-images"></div>
+            <div class="love-letter">
+                <div class="letter-backdrop"></div>
+                <div class="letter-content">
+                    <h2>My Dearest Ameera,</h2>
+                    <div id="letterText" class="letter-text">
+                        <!-- Letter content will be typed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Photo Collage -->
+        <div class="photo-collage">
+            <div class="photo" data-memory="valentines day">
+                <img src="assets/photos/IMG_1097.JPG" alt="Memory photo 1" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmY5OWJiIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmZmZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPk1lbW9yeSAxPC90ZXh0Pjwvc3ZnPg=='">
+            </div>
+            <div class="photo" data-memory="Amazing pictureee">
+                <img src="assets/photos/a523a8d9-efc9-4821-af8b-f97079aea0a5.JPG" alt="Memory photo 2" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmY5OWJiIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmZmZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPk1lbW9yeSAyPC90ZXh0Pjwvc3ZnPg=='">
+            </div>
+            <div class="photo" data-memory="ECLATTTTT">
+                <img src="assets/photos/IMG_0958.jpg" alt="Memory photo 3" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmY5OWJiIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmZmZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPk1lbW9yeSAzPC90ZXh0Pjwvc3ZnPg=='">
+            </div>
+            <div class="photo" data-memory="your birthday">
+                <img src="assets/photos/IMG_0283.jpg" alt="Memory photo 4" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmY5OWJiIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmZmZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPk1lbW9yeSA0PC90ZXh0Pjwvc3ZnPg=='">
+            </div>
+        </div>
+
+        <!-- Game Buttons -->
+        <div class="game-buttons">
+            <button class="game-btn" id="memoryGameBtn">💕 Memory Match</button>
+            <button class="game-btn" id="quizBtn">💝 Our Quiz</button>
+        </div>
+    </div>
+
+    <!-- Memory Match Game Modal -->
+    <div id="memoryGameModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <h3>💕 Memory Match</h3>
+            <div id="memoryGameBoard" class="memory-board"></div>
+            <div id="memoryGameScore" class="game-score">Matches: 0/4</div>
+        </div>
+    </div>
+
+    
+
+    <!-- Quiz Modal -->
+    <div id="quizModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <h3>💝 Our Love Quiz</h3>
+            <div id="quizContent" class="quiz-content"></div>
+            <div id="quizScore" class="quiz-score"></div>
+        </div>
+    </div>
+
+    <!-- Photo Modal -->
+    <div id="photoModal" class="modal hidden">
+        <div class="modal-content photo-modal">
+            <button class="close-btn">&times;</button>
+            <img id="modalPhoto" src="" alt="">
+            <p id="modalMemory" class="memory-text"></p>
+        </div>
+    </div>
+
+    <!-- Final Celebration -->
+    <div id="celebrationScreen" class="celebration hidden">
+        <div class="celebration-content">
+            <div class="heart-animation">💖</div>
+            <h2>Here's to us — 8 months and forever to go</h2>
+            <button id="downloadBtn" class="download-btn">Download Our Poem</button>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="backgroundMusic" loop>
+        <source src="assets/music.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="unlockSound">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuBzvLZizEIHWm98OSbURE=" type="audio/wav">
+    </audio>
+    <audio id="successSound">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjuBzvLZizEIHWm98OSbURE=" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
